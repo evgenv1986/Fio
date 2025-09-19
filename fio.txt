@@ -1,0 +1,128 @@
+
+namespace FuelLedger.fio;
+
+public class FIO {
+    public static readonly string separator = ".";
+    private FirstName firstName;
+    private MiddleName middleName;
+    private LastName lastName;
+    private Initials initials;
+    public static FIO From (string lastName, string firstName, string middleName) {
+        FirstName f = FirstName.From(firstName);
+        MiddleName m = MiddleName.From(middleName);
+        LastName l = LastName.From(lastName);
+
+        Initials initials = Initials.From(firstName, middleName, FIO.separator);
+        FIO fio = new FIO(f, m, l, initials);
+        return fio;
+    }
+
+    private FIO (FirstName firstName, MiddleName middleName, LastName lastName, Initials initials) {
+        this.firstName = firstName;
+        this.middleName = middleName;
+        this.lastName = lastName;
+        this.initials = initials;
+    }
+    public string LastName_() {
+        return lastName.ToString();
+    }
+
+    public string LastNameWithInitials() {
+        return this.LastName_() + " " + initials.Value();
+    }
+
+
+    public string InitialsWithLastName() {
+        return this.initials.Value() + " " + LastName_();
+    }
+
+    public string FullFio() {
+        return lastName.ToString() + " " + firstName.ToString() + " " + middleName.ToString();
+    }
+}
+
+
+public class Initials {
+    private string result = String.Empty;
+    private readonly MiddleName middleName;
+    private readonly LastName lastName;
+    private readonly string separator;
+    public static Initials From(string middleName, string lastName, string separator) {
+        MiddleName _middleName = MiddleName.From(middleName);
+        LastName _lastName = LastName.From(lastName);
+        Initials initials = new Initials(_middleName, _lastName, separator);
+        return initials;
+    }
+
+    private Initials (MiddleName middleName, LastName lastName, string separator) {
+        this.middleName = middleName;
+        this.lastName = lastName;
+        this.separator = separator;
+    }
+
+    public string Value() {
+        return
+            MiddleNameFirstChar().ConcatSeparator()
+                .LastNameFirstChar().ConcatSeparator()
+                .make();
+    }
+
+    public string make() {
+        return result;
+    }
+
+    public Initials LastNameFirstChar() {
+        result += lastName.FirstChar();
+        return this;
+    }
+    public Initials MiddleNameFirstChar() {
+        result += middleName.FirstChar();
+        return this;
+    }
+    public Initials ConcatSeparator() {
+        result += separator;
+        return this;
+    }
+
+    public string Separator() {
+        return separator;
+    }
+}
+
+
+
+public class FirstName(string value) : Word(value) {
+    public static FirstName From(string value) {
+        return new FirstName(value);
+    }
+}
+
+public class LastName(string value) : Word(value) {
+    public static LastName From(string value) {
+        return new LastName(value);
+    }
+}
+
+public class MiddleName(string value) : Word(value) {
+    public static MiddleName From(string value) {
+        return new MiddleName(value);
+    }
+}
+
+
+public class Word(string value) {
+    public static Word From(string value) {
+        if (string.IsNullOrEmpty(value))
+            throw new ArgumentNullException("При создании передана пустая строка");
+        return new Word(value);
+    }
+
+    public string FirstChar() {
+        return value.First().ToString();
+    }
+
+    public override string ToString() {
+        return value.ToString();
+    }
+}
+

@@ -1,0 +1,74 @@
+
+using FluentAssertions;
+using FuelLedger.fio;
+
+namespace FuelLedger.Tests;
+
+public class FIOTest {
+    [Fact]
+    public void Test_LastName() {
+        FIO fio = FIO.From("Годунов", "Евгений", "Валерьевич");
+        fio.LastName_().Should().Be("Годунов");
+    }
+    [Fact]
+    public void Test_FioWithInitials() {
+        FIO fio = FIO.From("Годунов", "Евгений", "Валерьевич");
+        fio.LastNameWithInitials().Should().Be("Годунов Е.В.");
+    }
+    [Fact]
+    public void Test_InitialsWithFio() {
+        FIO fio = FIO.From("Годунов", "Евгений", "Валерьевич");
+        fio.InitialsWithLastName().Should().Be("Е.В. Годунов");
+    }
+    [Fact]
+    public void Test_FullFio() {
+        FIO fio = FIO.From("Годунов", "Евгений", "Валерьевич");
+        fio.FullFio().Should().Be("Годунов Евгений Валерьевич");
+    }
+}
+
+
+public class TestInitials {
+    [Fact]
+    public void Test_Initials() {
+        Initials initials = Initials.From("Евгений", "Валерьевич", ".");
+        initials.Value().Should().Be("Е.В.");
+    }
+    [Fact]
+    public void Test_MiddleNameFirstChar() {
+        Initials initials = Initials.From("Евгений", "Валерьевич", ".");
+        initials.MiddleNameFirstChar().make().Should().Be("Е");
+    }
+    [Fact]
+    public void Test_LastNameFirstChar() {
+        Initials initials = Initials.From("Евгений", "Валерьевич", ".");
+        initials.LastNameFirstChar().make().Should().Be("В");
+    }
+    [Fact]
+    public void Test_Separator() {
+        Initials initials = Initials.From("Евгений", "Валерьевич", ".");
+        initials.Separator().Should().Be(".");
+    }
+}
+
+
+public class FirstMiddleLastNamesTest {
+    [Fact]
+    public void Test() {
+        FirstName f = new FirstName("Евгений");
+        MiddleName m = new MiddleName("Валерьевич");
+        LastName l = new LastName("Годунов");
+        f.ToString().Should().Be("Евгений");
+        m.ToString().Should().Be("Валерьевич");
+        l.ToString().Should().Be("Годунов");
+        Word w = new LastName("Годунов");
+    }
+}
+
+public class WordTest {
+    [Fact]
+    public void WordFirstChar() {
+        Word word = Word.From("Евгений");
+        word.FirstChar().Should().Be("Е");
+    }
+}

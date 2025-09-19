@@ -1,0 +1,15 @@
+public string FioShort {
+    get
+    {
+        if (string.IsNullOrEmpty(Fam))
+            throw new ArgumentNullException("Фамилия не может быть пустой");
+        if (string.IsNullOrEmpty(Im))
+            throw new ArgumentNullException("Имя не может быть пустым");
+        if (string.IsNullOrEmpty(Otch))
+            throw new ArgumentNullException("Отчество не может быть пустым");
+        return String.Format("{0} {1}. {2}.",
+            Fam,
+            Im.Substring(0, 1),
+            Otch.Substring(0, 1));
+    }
+}
